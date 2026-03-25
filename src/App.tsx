@@ -42,10 +42,20 @@ export default function App() {
         fetch('/api/produtos'),
         fetch('/api/empresas')
       ]);
-      setProdutos(await prodRes.json());
-      setEmpresas(await empRes.json());
+      
+      const prods = await prodRes.json();
+      const emps = await empRes.json();
+      
+      setProdutos(Array.isArray(prods) ? prods : []);
+      setEmpresas(Array.isArray(emps) ? emps : []);
+      
+      if (!Array.isArray(prods) || !Array.isArray(emps)) {
+        console.error("A API não retornou uma lista válida:", { prods, emps });
+      }
     } catch (e) {
-      console.error("Erro ao carregar dados iniciais");
+      console.error("Erro ao carregar dados iniciais:", e);
+      setProdutos([]);
+      setEmpresas([]);
     }
   };
 
